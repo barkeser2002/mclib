@@ -1,6 +1,7 @@
 {
-    "homepage": "https://www.curseforge.com/minecraft/mc-mods/mchorses-mclib/",
+    "homepage": "https://github.com/barkeser2002/mclib/releases",
     "1.12.2": {
+        "2.4.4": "Athena theme, Turkish translation, performance, crash and security fixes.",
 		"2.4.3": "This update was made by Chryfi with some contributions of other developers. It features some fixes and important features for the other mods.",
 		"2.4.2": "This update was made by Chryfi. It features some fixes and a basic permission system.",
         "2.4.1": "This update was made by Chryfi.",
@@ -45,8 +46,8 @@
     },
     
     "promos": {
-        "1.12.2-latest": "2.4.1",
-        "1.12.2-recommended": "2.4.1",
+        "1.12.2-latest": "2.4.4",
+        "1.12.2-recommended": "2.4.4",
         "1.10.2-latest": "1.0.4",
         "1.10.2-recommended": "1.0.4",
         "1.11.2-latest": "1.0.4",

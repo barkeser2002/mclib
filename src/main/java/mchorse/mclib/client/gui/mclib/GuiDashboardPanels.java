@@ -1,5 +1,6 @@
 package mchorse.mclib.client.gui.mclib;
 
+import mchorse.mclib.client.gui.utils.GuiTheme;
 import mchorse.mclib.client.gui.framework.GuiBase;
 import mchorse.mclib.client.gui.framework.elements.GuiPanelBase;
 import mchorse.mclib.client.gui.framework.elements.buttons.GuiIconElement;
@@ -109,6 +110,6 @@ public class GuiDashboardPanels extends GuiPanelBase<GuiDashboardPanel>
     @Override
     protected void drawBackground(GuiContext context, int x, int y, int w, int h)
     {
-        Gui.drawRect(x, y, x + w, y + h, 0xff111111);
+        Gui.drawRect(x, y, x + w, y + h, GuiTheme.pick(GuiTheme.NAV, 0xff111111));
     }
 }

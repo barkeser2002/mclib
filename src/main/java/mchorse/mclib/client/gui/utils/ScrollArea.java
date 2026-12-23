@@ -302,7 +302,11 @@ public class ScrollArea extends Area
             ry = y + scrollbar;
         }
 
-        if (McLib.scrollbarFlat.get())
+        if (GuiTheme.isEnabled())
+        {
+            Gui.drawRect(x, y, rx, ry, this.dragging ? 0xff000000 | GuiTheme.accent() : 0xff566375);
+        }
+        else if (McLib.scrollbarFlat.get())
         {
             Gui.drawRect(x, y, rx, ry, -6250336);
         }

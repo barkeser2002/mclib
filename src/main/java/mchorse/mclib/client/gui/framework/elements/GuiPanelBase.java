@@ -1,5 +1,6 @@
 package mchorse.mclib.client.gui.framework.elements;
 
+import mchorse.mclib.client.gui.utils.GuiTheme;
 import mchorse.mclib.McLib;
 import mchorse.mclib.client.gui.framework.GuiBase;
 import mchorse.mclib.client.gui.framework.elements.buttons.GuiIconElement;
@@ -160,7 +161,22 @@ public class GuiPanelBase<T extends GuiElement> extends GuiElement
             {
                 Area area = this.buttons.elements.get(i).area;
 
-                Gui.drawRect(area.x - 2, area.y - 2, area.ex() + 2, area.ey() + 2, 0xaa000000 + McLib.primaryColor.get());
+                if (GuiTheme.isEnabled())
+                {
+                    int accent = 0xff000000 | GuiTheme.accent();
+
+                    Gui.drawRect(area.x - 2, area.y - 2, area.ex() + 2, area.ey() + 2, GuiTheme.withAlpha(accent, 0x55));
+
+                    /* A line at the edge of the screen */
+                    if (this.direction == Direction.TOP) Gui.drawRect(area.x - 2, area.y - 2, area.ex() + 2, area.y, accent);
+                    else if (this.direction == Direction.BOTTOM) Gui.drawRect(area.x - 2, area.ey(), area.ex() + 2, area.ey() + 2, accent);
+                    else if (this.direction == Direction.LEFT) Gui.drawRect(area.x - 2, area.y - 2, area.x, area.ey() + 2, accent);
+                    else Gui.drawRect(area.ex(), area.y - 2, area.ex() + 2, area.ey() + 2, accent);
+                }
+                else
+                {
+                    Gui.drawRect(area.x - 2, area.y - 2, area.ex() + 2, area.ey() + 2, 0xaa000000 + McLib.primaryColor.get());
+                }
             }
         }
     }

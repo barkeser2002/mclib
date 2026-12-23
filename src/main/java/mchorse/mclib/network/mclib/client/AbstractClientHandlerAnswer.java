@@ -47,14 +47,17 @@ public abstract class AbstractClientHandlerAnswer<T extends PacketAnswer> extend
 
         long now = System.currentTimeMillis();
 
-        for (Map.Entry<Integer, Long> entry : TIME.entrySet())
+        if (TIME.isEmpty()) return;
+
+        /* Entries are removed in the loop, so it goes over a copy */
+        for (Map.Entry<Integer, Long> entry : new HashMap<>(TIME).entrySet())
         {
             //5 minute timeout
             if (entry.getValue() + 5 * 60000 < now)
             {
                 IAnswerRequest<?> request = REQUESTS.get(entry.getKey());
 
-                McLib.LOGGER.info("Timeout for the answer request " + request.getClass().getSimpleName() + ". The consumer has been removed.");
+                McLib.LOGGER.info("Timeout for the answer request " + (request == null ? entry.getKey() : request.getClass().getSimpleName()) + ". The consumer has been removed.");
 
                 CONSUMERS.remove(entry.getKey());
                 TIME.remove(entry.getKey());

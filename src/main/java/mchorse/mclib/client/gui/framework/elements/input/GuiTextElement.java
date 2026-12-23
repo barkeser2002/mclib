@@ -1,5 +1,6 @@
 package mchorse.mclib.client.gui.framework.elements.input;
 
+import mchorse.mclib.client.gui.utils.GuiTheme;
 import com.google.common.base.Predicate;
 import mchorse.mclib.client.gui.framework.elements.utils.GuiContext;
 import mchorse.mclib.client.gui.framework.elements.utils.GuiDraw;
@@ -25,6 +26,8 @@ import java.util.regex.Pattern;
 @SideOnly(Side.CLIENT)
 public class GuiTextElement extends GuiBaseTextElement implements GuiResponder, ITextColoring
 {
+    private IKey placeholder;
+
     public static final Predicate<String> FILENAME_PREDICATE = (s) -> Patterns.FILENAME.matcher(s).find();
 
     public Consumer<String> callback;
@@ -69,6 +72,16 @@ public class GuiTextElement extends GuiBaseTextElement implements GuiResponder, 
     public GuiTextElement validator(Predicate<String> validator)
     {
         this.field.setValidator(validator);
+
+        return this;
+    }
+
+    /**
+     * Text which is shown while the field is empty
+     */
+    public GuiTextElement placeholder(IKey placeholder)
+    {
+        this.placeholder = placeholder;
 
         return this;
     }
@@ -179,7 +192,36 @@ public class GuiTextElement extends GuiBaseTextElement implements GuiResponder, 
     @Override
     public void draw(GuiContext context)
     {
-        this.field.drawTextBox();
+        boolean background = this.field.getEnableBackgroundDrawing();
+
+        if (background && GuiTheme.isEnabled())
+        {
+            GuiTheme.input(this.area, this.area.isInside(context), this.isFocused());
+
+            /* The text itself is drawn by the vanilla field, but without its gray frame */
+            int y = this.field.y;
+
+            this.field.setEnableBackgroundDrawing(false);
+            this.field.x += 4;
+            this.field.y = this.area.my(this.font.FONT_HEIGHT - 1);
+            this.field.width -= 8;
+            this.field.drawTextBox();
+            this.field.x -= 4;
+            this.field.y = y;
+            this.field.width += 8;
+            this.field.setEnableBackgroundDrawing(true);
+        }
+        else
+        {
+            this.field.drawTextBox();
+        }
+
+        if (this.placeholder != null && !this.isFocused() && this.field.getText().isEmpty())
+        {
+            String text = GuiTheme.trim(this.font, this.placeholder.get(), this.area.w - 10);
+
+            this.font.drawStringWithShadow(text, this.area.x + 5, this.area.my(this.font.FONT_HEIGHT - 1), GuiTheme.MUTED);
+        }
 
         GuiDraw.drawLockedArea(this);
 

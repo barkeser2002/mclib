@@ -1,5 +1,6 @@
 package mchorse.mclib.client.gui.framework.elements.list;
 
+import mchorse.mclib.client.gui.utils.GuiTheme;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -144,26 +145,31 @@ public abstract class GuiListElement<T> extends GuiElement
         }
 
         this.filter = filter;
+        this.refilter();
+    }
+
+    /**
+     * Find elements which match the filter again. Without it, elements that were added or
+     * removed during the search would be missing or lead to a wrong element
+     */
+    private void refilter()
+    {
         this.filtered.clear();
 
-        if (filter.isEmpty())
+        if (!this.filter.isEmpty())
         {
-            this.update();
-
-            return;
-        }
-
-        for (int i = 0; i < this.list.size(); i ++)
-        {
-            T element = this.list.get(i);
-
-            if (this.elementToString(element).toLowerCase().contains(filter))
+            for (int i = 0; i < this.list.size(); i ++)
             {
-                this.filtered.add(new Pair<T>(element, i));
+                T element = this.list.get(i);
+
+                if (this.elementToString(element).toLowerCase().contains(this.filter))
+                {
+                    this.filtered.add(new Pair<T>(element, i));
+                }
             }
         }
 
-        this.update();
+        this.updateScroll();
     }
 
     public boolean isFiltering()
@@ -423,6 +429,18 @@ public abstract class GuiListElement<T> extends GuiElement
     /* Miscellaneous methods */
 
     public void update()
+    {
+        if (this.isFiltering())
+        {
+            this.refilter();
+        }
+        else
+        {
+            this.updateScroll();
+        }
+    }
+
+    private void updateScroll()
     {
         this.scroll.setSize(this.isFiltering() ? this.filtered.size() : this.list.size());
         this.scroll.clamp();
@@ -691,7 +709,13 @@ public abstract class GuiListElement<T> extends GuiElement
      */
     public void drawListElement(T element, int i, int x, int y, boolean hover, boolean selected)
     {
-        if (selected)
+        if (GuiTheme.isEnabled())
+        {
+            boolean horizontal = this.isHorizontal();
+
+            GuiTheme.row(x, y, x + (horizontal ? this.scroll.scrollItemSize : this.scroll.w), y + (horizontal ? this.scroll.h : this.scroll.scrollItemSize), hover, selected);
+        }
+        else if (selected)
         {
             if (this.isHorizontal())
             {

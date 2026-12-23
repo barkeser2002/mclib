@@ -1,5 +1,6 @@
 package mchorse.mclib.client.gui.framework.elements.buttons;
 
+import mchorse.mclib.client.gui.utils.GuiTheme;
 import mchorse.mclib.McLib;
 import mchorse.mclib.client.gui.framework.elements.utils.GuiContext;
 import mchorse.mclib.client.gui.framework.elements.utils.GuiDraw;
@@ -105,7 +106,11 @@ public class GuiToggleElement extends GuiClickElement<GuiToggleElement> implemen
     @Override
     protected void drawSkin(GuiContext context)
     {
-        if (McLib.enableCheckboxRendering.get())
+        if (GuiTheme.isEnabled())
+        {
+            this.drawThemed();
+        }
+        else if (McLib.enableCheckboxRendering.get())
         {
             int y = this.area.my(this.font.FONT_HEIGHT - 1);
 
@@ -178,5 +183,44 @@ public class GuiToggleElement extends GuiClickElement<GuiToggleElement> implemen
                 GuiDraw.drawOutlinedIcon(Icons.LOCKED, this.area.ex() - w / 2 - 2, y, 0xffffffff, 0.5F, 0.5F);
             }
         }
+    }
+
+    private void drawThemed()
+    {
+        boolean checkbox = McLib.enableCheckboxRendering.get();
+        boolean enabled = this.isEnabled();
+        int accent = 0xff000000 | GuiTheme.accent();
+        int border = this.state ? accent : (this.hover && enabled ? GuiTheme.BORDER_HOVER : 0xff3a4452);
+        int background = this.state ? (this.hover && enabled ? GuiTheme.mix(accent, 0xffffff, 0.15F) : accent) : GuiTheme.INPUT;
+        int textY = this.area.my(this.font.FONT_HEIGHT - 1);
+        int x = checkbox ? this.area.x : this.area.ex() - 20;
+        int y = this.area.my() - (checkbox ? 6 : 5);
+
+        if (checkbox)
+        {
+            GuiTheme.box(x, y, x + 11, y + 11, background, border);
+
+            if (this.state)
+            {
+                Gui.drawRect(x + 3, y + 3, x + 8, y + 8, GuiTheme.textOn(background));
+            }
+        }
+        else
+        {
+            GuiTheme.box(x, y, x + 20, y + 10, background, border);
+
+            int knob = this.state ? x + 11 : x + 2;
+
+            Gui.drawRect(knob, y + 2, knob + 7, y + 8, this.state ? GuiTheme.textOn(background) : GuiTheme.MUTED);
+        }
+
+        if (!enabled)
+        {
+            Gui.drawRect(x, y, x + (checkbox ? 11 : 20), y + (checkbox ? 11 : 10), ColorUtils.HALF_BLACK);
+        }
+
+        String label = GuiTheme.trim(this.font, this.label.get(), this.area.w - (checkbox ? 15 : 24));
+
+        this.font.drawString(label, this.area.x + (checkbox ? 15 : 0), textY, enabled ? this.color : GuiTheme.MUTED, this.textShadow);
     }
 }

@@ -82,7 +82,8 @@ public abstract class GuiAbstractDashboard extends GuiBase
             {
                 button.setEnabled(enabled);
 
-                for (Keybind keybind : this.panels.keys().keybinds)
+                /* Only the key of this very panel, otherwise the last panel decides for everyone */
+                for (Keybind keybind : button.keys().keybinds)
                 {
                     keybind.active(enabled);
                 }

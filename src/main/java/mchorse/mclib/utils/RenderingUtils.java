@@ -40,6 +40,12 @@ public class RenderingUtils
 
         invertRotScale.setIdentity();
 
+        /* The camera matrix can't be inverted */
+        if (transformation == null)
+        {
+            return new Matrix4f(invertRotScale);
+        }
+
         invertRotScale.m00 = ((transformation[2].m00 != 0) ? 1 / transformation[2].m00 : 0);
         invertRotScale.m11 = ((transformation[2].m11 != 0) ? 1 / transformation[2].m11 : 0);
         invertRotScale.m22 = ((transformation[2].m22 != 0) ? 1 / transformation[2].m22 : 0);

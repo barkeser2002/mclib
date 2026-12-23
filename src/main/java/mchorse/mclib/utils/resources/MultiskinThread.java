@@ -21,7 +21,7 @@ public class MultiskinThread implements Runnable
 
     public static synchronized void add(MultiResourceLocation location)
     {
-        if (instance != null && !thread.isAlive())
+        if (instance != null && (thread == null || !thread.isAlive()))
         {
             instance = null;
         }
@@ -30,7 +30,8 @@ public class MultiskinThread implements Runnable
         {
             instance = new MultiskinThread();
             instance.addLocation(location);
-            thread = new Thread(instance);
+            thread = new Thread(instance, "McLib multiskin");
+            thread.setDaemon(true);
             thread.start();
         }
         else
@@ -39,7 +40,7 @@ public class MultiskinThread implements Runnable
         }
     }
 
-    public static void clear()
+    public static synchronized void clear()
     {
         instance = null;
     }
@@ -88,7 +89,7 @@ public class MultiskinThread implements Runnable
     @Override
     public void run()
     {
-        while (!this.locations.isEmpty() && instance != null)
+        while (!this.finish())
         {
             MultiResourceLocation location = this.locations.peek();
             ITextureObject texture = ReflectionUtils.getTextures(Minecraft.getMinecraft().renderEngine).get(location);
@@ -97,7 +98,8 @@ public class MultiskinThread implements Runnable
             {
                 if (texture != null)
                 {
-                    this.locations.pop();
+                    /* Not pop(), another skin could have been added on top meanwhile */
+                    this.locations.remove(location);
 
                     BufferedImage image = TextureProcessor.postProcess(location);
                     int w = image.getWidth();
@@ -115,15 +117,38 @@ public class MultiskinThread implements Runnable
                     });
                 }
 
-                Thread.sleep(100);
+                Thread.sleep(texture == null ? 100 : 5);
             }
             catch (Exception e)
             {
                 e.printStackTrace();
             }
         }
+    }
 
-        instance = null;
-        thread = null;
+    /**
+     * Whether this thread has nothing left to do. The queue is checked and the
+     * thread unregistered under the same lock which {@link #add} uses, otherwise a
+     * skin added at that very moment would be lost and stay a single pixel.
+     */
+    private boolean finish()
+    {
+        synchronized (MultiskinThread.class)
+        {
+            if (instance != this)
+            {
+                return true;
+            }
+
+            if (this.locations.isEmpty())
+            {
+                instance = null;
+                thread = null;
+
+                return true;
+            }
+
+            return false;
+        }
     }
 }

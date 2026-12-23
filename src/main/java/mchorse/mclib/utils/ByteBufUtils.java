@@ -1,6 +1,7 @@
 package mchorse.mclib.utils;
 
 import io.netty.buffer.ByteBuf;
+import io.netty.handler.codec.DecoderException;
 
 import javax.annotation.Nullable;
 import java.io.ByteArrayInputStream;
@@ -38,7 +39,7 @@ public class ByteBufUtils
 
         try
         {
-            ObjectInputStream input = new ObjectInputStream(bis);
+            ObjectInputStream input = new SafeObjectInputStream(bis);
 
             result = input.readObject();
         }
@@ -53,11 +54,15 @@ public class ByteBufUtils
     public static byte[] readByteArray(ByteBuf from)
     {
         int size = from.readInt();
-        ByteBuf bytes = from.readBytes(size);
 
-        byte[] array = new byte[bytes.capacity()];
+        if (size < 0 || size > from.readableBytes())
+        {
+            throw new DecoderException("Invalid byte array size: " + size);
+        }
 
-        bytes.getBytes(0, array);
+        byte[] array = new byte[size];
+
+        from.readBytes(array);
 
         return array;
     }

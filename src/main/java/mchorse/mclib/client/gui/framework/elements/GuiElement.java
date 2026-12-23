@@ -311,7 +311,7 @@ public class GuiElement extends Gui implements IGuiElement
 
     public void remove(GuiElement element)
     {
-        if (this.children.elements.remove(element))
+        if (this.children != null && this.children.elements.remove(element))
         {
             if (this.resizer != null)
             {
@@ -638,7 +638,8 @@ public class GuiElement extends Gui implements IGuiElement
 
     public void clickItself(GuiContext context, int mouseButton)
     {
-        if (!this.isEnabled())
+        /* There is no context when the screen was closed by the same key press */
+        if (context == null || !this.isEnabled())
         {
             return;
         }

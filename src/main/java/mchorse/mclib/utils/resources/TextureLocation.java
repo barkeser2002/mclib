@@ -13,6 +13,9 @@ import net.minecraft.util.ResourceLocation;
  */
 public class TextureLocation extends ResourceLocation
 {
+    private static final Field DOMAIN = findField(0);
+    private static final Field PATH = findField(1);
+
     public TextureLocation(String domain, String path)
     {
         super(domain, path);
@@ -38,25 +41,15 @@ public class TextureLocation extends ResourceLocation
 
     public void set(String domain, String path)
     {
-        /* Guess what it does */
-        Field[] fields = ResourceLocation.class.getDeclaredFields();
-
-        for (Field field : fields)
+        if (DOMAIN == null || PATH == null)
         {
-            try
-            {
-                this.unlockField(field);
-            }
-            catch (Exception e)
-            {
-                e.printStackTrace();
-            }
+            return;
         }
 
         try
         {
-            fields[0].set(this, domain);
-            fields[1].set(this, path);
+            DOMAIN.set(this, domain);
+            PATH.set(this, path);
         }
         catch (Exception e)
         {
@@ -64,12 +57,32 @@ public class TextureLocation extends ResourceLocation
         }
     }
 
-    protected void unlockField(Field field) throws Exception
+    /**
+     * These locations are created every time a morph or an item is read from NBT,
+     * so the fields are looked up only once. A final instance field can be
+     * written after setAccessible, there is no need to touch its modifiers.
+     *
+     * @param index index of the instance string field (0 is domain, 1 is path)
+     */
+    private static Field findField(int index)
     {
-        field.setAccessible(true);
+        for (Field field : ResourceLocation.class.getDeclaredFields())
+        {
+            if (field.getType() != String.class || Modifier.isStatic(field.getModifiers()))
+            {
+                continue;
+            }
 
-        Field modifiers = Field.class.getDeclaredField("modifiers");
-        modifiers.setAccessible(true);
-        modifiers.setInt(field, field.getModifiers() & ~Modifier.FINAL);
+            if (index == 0)
+            {
+                field.setAccessible(true);
+
+                return field;
+            }
+
+            index -= 1;
+        }
+
+        return null;
     }
 }

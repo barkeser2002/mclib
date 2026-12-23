@@ -58,6 +58,11 @@ public class NBTUtils
         return list;
     }
 
+    /**
+     * Read a tag that may be bigger than vanilla's 2 MB limit. The limit grows with
+     * the size of the packet, so a real tag of any size is accepted, but a tiny
+     * packet can't claim a huge array and exhaust the memory.
+     */
     public static NBTTagCompound readInfiniteTag(ByteBuf buf)
     {
         int i = buf.readerIndex();
@@ -73,7 +78,7 @@ public class NBTUtils
 
             try
             {
-                return CompressedStreamTools.read(new ByteBufInputStream(buf), NBTSizeTracker.INFINITE);
+                return CompressedStreamTools.read(new ByteBufInputStream(buf), new NBTSizeTracker(2097152L + 256L * buf.readableBytes()));
             }
             catch (IOException ioexception)
             {

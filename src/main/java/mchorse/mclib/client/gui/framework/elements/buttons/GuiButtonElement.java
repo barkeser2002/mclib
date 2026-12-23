@@ -1,5 +1,6 @@
 package mchorse.mclib.client.gui.framework.elements.buttons;
 
+import mchorse.mclib.client.gui.utils.GuiTheme;
 import mchorse.mclib.McLib;
 import mchorse.mclib.client.gui.framework.elements.utils.GuiContext;
 import mchorse.mclib.client.gui.framework.elements.utils.GuiDraw;
@@ -68,6 +69,13 @@ public class GuiButtonElement extends GuiClickElement<GuiButtonElement> implemen
     @Override
     protected void drawSkin(GuiContext context)
     {
+        if (GuiTheme.isEnabled())
+        {
+            this.drawThemed();
+
+            return;
+        }
+
         int color = 0xff000000 + (this.custom ? this.customColor : McLib.primaryColor.get());
 
         if (this.hover)
@@ -87,5 +95,24 @@ public class GuiButtonElement extends GuiClickElement<GuiButtonElement> implemen
         this.font.drawString(label, x, y, ColorUtils.multiplyColor(this.textColor, this.hover ? 0.9F : 1F), this.textShadow);
 
         GuiDraw.drawLockedArea(this);
+    }
+
+    private void drawThemed()
+    {
+        if (this.background)
+        {
+            GuiTheme.button(this.area, this.custom ? this.customColor : -1, this.hover && this.isEnabled());
+        }
+
+        String label = GuiTheme.trim(this.font, this.label.get(), this.area.w - 4);
+        int x = this.area.mx(this.font.getStringWidth(label));
+        int y = this.area.my(this.font.FONT_HEIGHT - 1);
+
+        this.font.drawString(label, x, y, this.isEnabled() ? this.textColor : GuiTheme.MUTED, this.textShadow);
+
+        if (!this.isEnabled())
+        {
+            this.area.draw(0x66000000);
+        }
     }
 }
