@@ -1,5 +1,6 @@
 package mchorse.mclib.client.gui.framework.tooltips.styles;
 
+import mchorse.mclib.client.gui.utils.GuiTheme;
 import mchorse.mclib.McLib;
 import mchorse.mclib.client.gui.framework.elements.utils.GuiDraw;
 import mchorse.mclib.client.gui.utils.Area;
@@ -9,6 +10,13 @@ public class DarkTooltipStyle extends TooltipStyle
     @Override
     public void drawBackground(Area area)
     {
+        if (GuiTheme.isEnabled())
+        {
+            GuiTheme.box(area, 0xff000000 | GuiTheme.POPUP, GuiTheme.BORDER_HOVER);
+
+            return;
+        }
+
         int color = McLib.primaryColor.get();
 
         GuiDraw.drawDropShadow(area.x, area.y, area.ex(), area.ey(), 6, 0x44000000 + color, color);

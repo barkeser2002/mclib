@@ -2,7 +2,6 @@ package mchorse.mclib.client.gui.framework.elements.list;
 
 import mchorse.mclib.client.gui.framework.elements.GuiElement;
 import mchorse.mclib.client.gui.framework.elements.input.GuiTextElement;
-import mchorse.mclib.client.gui.framework.elements.utils.GuiContext;
 import mchorse.mclib.client.gui.utils.keys.IKey;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
@@ -33,6 +32,7 @@ public abstract class GuiSearchListElement<T> extends GuiElement
     public GuiSearchListElement<T> label(IKey label)
     {
         this.label = label;
+        this.search.placeholder(label);
 
         return this;
     }
@@ -47,16 +47,5 @@ public abstract class GuiSearchListElement<T> extends GuiElement
         }
 
         this.list.filter(str);
-    }
-
-    @Override
-    public void draw(GuiContext context)
-    {
-        super.draw(context);
-
-        if (!this.search.field.isFocused() && this.search.field.getText().isEmpty())
-        {
-            this.font.drawStringWithShadow(this.label.get(), this.search.area.x + 5, this.search.area.y + 6, 0x888888);
-        }
     }
 }

@@ -12,7 +12,7 @@ public class MultiResourceLocationManager
     private static int id = 0;
     private static Map<ResourceLocation, List<Pair>> map = new HashMap<ResourceLocation, List<Pair>>();
 
-    public static int getId(MultiResourceLocation location)
+    public static synchronized int getId(MultiResourceLocation location)
     {
         if (location.children.isEmpty())
         {

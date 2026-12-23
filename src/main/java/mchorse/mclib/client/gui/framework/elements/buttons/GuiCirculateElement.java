@@ -1,5 +1,6 @@
 package mchorse.mclib.client.gui.framework.elements.buttons;
 
+import mchorse.mclib.client.gui.utils.GuiTheme;
 import mchorse.mclib.McLib;
 import mchorse.mclib.client.gui.framework.elements.utils.GuiContext;
 import mchorse.mclib.client.gui.framework.elements.utils.GuiDraw;
@@ -49,7 +50,8 @@ public class GuiCirculateElement extends GuiClickElement<GuiCirculateElement>
 
     public void disable(int value)
     {
-        if (this.disabled.size() < this.labels.size())
+        /* At least one option should stay available */
+        if (this.disabled.size() < this.labels.size() - 1)
         {
             this.disabled.add(value);
         }
@@ -62,7 +64,7 @@ public class GuiCirculateElement extends GuiClickElement<GuiCirculateElement>
 
     public String getLabel()
     {
-        return this.labels.get(this.value).get();
+        return this.value >= 0 && this.value < this.labels.size() ? this.labels.get(this.value).get() : "";
     }
 
     public void setValue(int value)
@@ -117,6 +119,29 @@ public class GuiCirculateElement extends GuiClickElement<GuiCirculateElement>
     @Override
     protected void drawSkin(GuiContext context)
     {
+        if (GuiTheme.isEnabled())
+        {
+            GuiTheme.button(this.area, this.custom ? this.customColor : -1, this.hover && this.isEnabled());
+
+            String text = GuiTheme.trim(this.font, this.getLabel(), this.area.w - 16);
+
+            this.font.drawStringWithShadow(text, this.area.mx(this.font.getStringWidth(text)), this.area.my(this.font.FONT_HEIGHT - 1), this.isEnabled() ? 0xffffff : GuiTheme.MUTED);
+
+            /* Arrows tell this button apart from the regular ones */
+            if (this.area.w >= 40)
+            {
+                this.font.drawString("<", this.area.x + 4, this.area.my(this.font.FONT_HEIGHT - 1), GuiTheme.MUTED);
+                this.font.drawString(">", this.area.ex() - 8, this.area.my(this.font.FONT_HEIGHT - 1), GuiTheme.MUTED);
+            }
+
+            if (!this.isEnabled())
+            {
+                this.area.draw(0x66000000);
+            }
+
+            return;
+        }
+
         int color = 0xff000000 + (this.custom ? this.customColor : McLib.primaryColor.get());
 
         if (this.hover)

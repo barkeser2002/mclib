@@ -1,5 +1,6 @@
 package mchorse.mclib.client.gui.framework.elements.context;
 
+import mchorse.mclib.client.gui.utils.GuiTheme;
 import mchorse.mclib.McLib;
 import mchorse.mclib.client.gui.framework.elements.utils.GuiContext;
 import mchorse.mclib.client.gui.framework.elements.list.GuiListElement;
@@ -103,7 +104,7 @@ public class GuiSimpleContextMenu extends GuiContextMenu
     {
         if (this.shadow)
         {
-            int color = McLib.primaryColor.get();
+            int color = GuiTheme.pick(0, McLib.primaryColor.get());
 
             GuiDraw.drawDropShadow(this.area.x, this.area.y, this.area.ex(), this.area.ey(), 10, 0x44000000 + color, color);
         }
@@ -158,7 +159,11 @@ public class GuiSimpleContextMenu extends GuiContextMenu
 
         protected void drawBackground(FontRenderer font, int x, int y, int w, int h, boolean hover, boolean selected)
         {
-            if (hover)
+            if (GuiTheme.isEnabled())
+            {
+                GuiTheme.row(x, y, x + w, y + h, false, hover);
+            }
+            else if (hover)
             {
                 Gui.drawRect(x, y, x + w, y + h, ColorUtils.HALF_BLACK + McLib.primaryColor.get());
             }

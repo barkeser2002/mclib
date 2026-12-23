@@ -1,0 +1,262 @@
+#PARSE_ESCAPES
+
+key.mclib.category=McLib
+key.mclib.dashboard=Kontrol paneli
+
+mclib.gui.ok=Tamam
+mclib.gui.cancel=İptal
+mclib.gui.none=(yok)
+mclib.gui.multi_skin=Çoklu doku
+mclib.gui.no_results=Hiçbir şey bulunamadı...
+mclib.gui.search=Ara...
+mclib.gui.no_data=Veri yok...
+mclib.gui.open_folder=Klasörü aç
+mclib.gui.pick_texture=Doku seç
+
+mclib.gui.context.multi_skin.copy=Doku konumunu kopyala
+mclib.gui.context.multi_skin.paste=Kopyalanan doku konumunu yapıştır
+
+# Don't remove space on the end!
+mclib.gui.dashboard.category=Kontrol paneli
+mclib.gui.dashboard.open_panel=Aç: 
+
+mclib.gui.graph.tooltip=Grafik hesap makinesi
+mclib.gui.graph.help=Bu grafik hesap makinesinin özelliklerini anlatan web sayfasını açmak için düğmeye tıkla.\n\nBuradaki ifadeler Aperture'ın matematik değiştiricisinde ve Commander'ın komutlarda ifade hesaplamasında da kullanılabilir.\n\nTek değişken "x"tir: y=x (yani f(x)) biçimindeki fonksiyonlarda yatay koordinatı verir.
+mclib.gui.config.title=Ayarlar
+mclib.gui.config.tooltip=Mod ayarları
+mclib.gui.config.reload_tooltip=Ayarları dosyadan yeniden yükle...
+mclib.gui.config.request_tooltip=Sunucu ve istemci ayarları arasında geçiş yap...
+mclib.gui.keys.list=Tuş listesi
+
+mclib.gui.transforms.x=X
+mclib.gui.transforms.y=Y
+mclib.gui.transforms.z=Z
+mclib.gui.transforms.orientation.global=Genel
+mclib.gui.transforms.orientation.local=Yerel
+mclib.gui.transforms.orientation.tooltip=Taşıma eksenlerinin neye göre hizalanacağı.
+mclib.gui.transforms.translate=Taşı
+mclib.gui.transforms.scale=Ölçekle
+mclib.gui.transforms.rotate=Döndür
+mclib.gui.transforms.context.copy=Dönüşümleri kopyala
+mclib.gui.transforms.context.paste=Dönüşümleri yapıştır
+mclib.gui.transforms.context.paste_translation=Konumu yapıştır
+mclib.gui.transforms.context.paste_scale=Ölçeği yapıştır
+mclib.gui.transforms.context.paste_rotation=Döndürmeyi yapıştır
+mclib.gui.transforms.context.reset=Dönüşümü sıfırla
+mclib.gui.transforms.delta.origin=Merkez etrafında
+
+mclib.gui.keyframes.tick=Tik
+mclib.gui.keyframes.value=Değer
+mclib.gui.keyframes.context.maximize=Tüm kareleri göster
+mclib.gui.keyframes.context.select_all=Tümünü seç
+mclib.gui.keyframes.context.remove=Seçili kareleri sil
+mclib.gui.keyframes.context.copy=Kareleri kopyala
+mclib.gui.keyframes.context.paste=Kopyalanan kareleri yapıştır
+mclib.gui.keyframes.context.to_left=Sol tutamaçlara geç
+mclib.gui.keyframes.context.to_main=Ana tutamaçlara geç
+mclib.gui.keyframes.context.to_right=Sağ tutamaçlara geç
+
+mclib.gui.multiskin.color=Buradan renk (RGB) kanallarını ayarlayabilirsin. En iyi sonucu beyaz ya da gri tonlu görsellerde verir.
+mclib.gui.multiskin.scale=Ölçek
+mclib.gui.multiskin.scale_to_largest=En büyüğe ölçekle
+mclib.gui.multiskin.shift=Kaydırma
+mclib.gui.multiskin.pixelate=Pikselleştir
+mclib.gui.multiskin.erase=Sil
+mclib.gui.multiskin.erase_tooltip=Seçili dokuyu fark maskesi olarak kullanır: dolu pikselleri, altındaki bütün dokuların piksellerini siler.
+mclib.gui.multiskin.custom_size=Özel boyut
+mclib.gui.multiskin.auto_size=Otomatik boyut
+mclib.gui.multiskin.auto_size_tooltip=Açıkken dokunun kendi boyutu, kapalıyken aşağıdaki özel boyut kullanılır.
+mclib.gui.multiskin.size_w=Özel genişlik
+mclib.gui.multiskin.size_h=Özel yükseklik
+
+mclib.gui.color.favorite=Favori renkler
+mclib.gui.color.recent=Son renkler
+
+mclib.gui.color.context.favorites.add=Favorilere ekle
+mclib.gui.color.context.favorites.remove=Favorilerden çıkar
+
+mclib.gui.item_slot.context.copy=Eşyanın NBT'sini kopyala
+mclib.gui.item_slot.context.paste=Eşya NBT'sini yapıştır
+mclib.gui.item_slot.context.drop=Eşyayı yere at
+mclib.gui.item_slot.context.clear=Eşyayı temizle
+
+# Config
+mclib.config.title=McLib
+
+mclib.config.appearance.title=Görünüm
+mclib.config.appearance.tooltip=Menülerin görünümüyle ilgili genel ayarlar
+
+mclib.config.appearance.athena_theme=Athena teması
+mclib.config.comments.appearance.athena_theme=Mappet ve Athena UI ile ortak koyu temayı kullanır. Kapalıyken menüler eski görünümüne döner
+mclib.config.appearance.follow_launcher=Launcher temasına uy
+mclib.config.comments.appearance.follow_launcher=Launcher'da seçilen temanın vurgu rengini kullanır. Yalnızca ana renk değiştirilmemişse çalışır
+mclib.config.appearance.primary_color=Ana renk
+mclib.config.comments.appearance.primary_color=Menülerin her yerinde kullanılan renk
+mclib.config.appearance.enable_borders=Düğme kenarlıkları
+mclib.config.comments.appearance.enable_borders=Düğmelerin ve diğer öğelerin kenarlığı olsun mu?
+mclib.config.appearance.enable_checkbox_rendering=Onay kutuları
+mclib.config.comments.appearance.enable_checkbox_rendering=Anahtar yerine onay kutusu göster (zevk meselesi)
+mclib.config.appearance.enable_trackpad_increments=Sayı alanı okları
+mclib.config.comments.appearance.enable_trackpad_increments=Sayı alanlarında değeri artırıp azaltan < ve > düğmelerini göster
+mclib.config.appearance.enable_grid_rendering=Model ızgarası
+mclib.config.comments.appearance.enable_grid_rendering=Zeminde çim bloğu yerine ızgara göster
+mclib.config.appearance.user_interface_scale=Arayüz ölçeği
+mclib.config.comments.appearance.user_interface_scale=Bu modların menülerinde, Video Ayarları'ndaki arayüz ölçeği yerine kullanılacak ölçek. 0 ise Minecraft'ın ölçeği kullanılır
+mclib.config.appearance.render_translation_text_colours=Eksen renkleri
+mclib.config.comments.appearance.render_translation_text_colours=Taşıma alanlarının yazısını eksen renginde göster: x kırmızı, y yeşil, z mavi
+mclib.config.appearance.tooltip_style=İpucu stili
+mclib.config.comments.appearance.tooltip_style=İpucu kutularının stilini değiştirir
+mclib.config.appearance.trackpad_decimal_places=Ondalık basamak sayısı
+mclib.config.comments.appearance.trackpad_decimal_places=Kaç ondalık basamağın yuvarlanmayacağı
+
+mclib.config.tutorials.title=Anlatım videosu ayarları
+mclib.config.tutorials.tooltip=Anlatım videosu hazırlarken işe yarayan ayarlar
+
+mclib.config.tutorials.enable_mouse_rendering=Fare imleci
+mclib.config.comments.tutorials.enable_mouse_rendering=Fare imlecini ekrana çizer. Minema ile kaydederken imleç görünmediği için işe yarar
+mclib.config.tutorials.enable_mouse_buttons_rendering=Fare düğmeleri
+mclib.config.comments.tutorials.enable_mouse_buttons_rendering=Fare tıklamalarını ve tekerleği ekrana çizer. Minema ile kaydederken bunlar görünmediği için işe yarar
+mclib.config.tutorials.enable_keystrokes_rendering=Basılan tuşlar
+mclib.config.comments.tutorials.enable_keystrokes_rendering=Basılan tuşları ekranda gösterir
+mclib.config.tutorials.keystroke_offset=Tuşların uzaklığı
+mclib.config.comments.tutorials.keystroke_offset=Basılan tuşların köşeden kaç piksel uzakta gösterileceği
+mclib.config.tutorials.keystroke_position=Tuşların yeri
+mclib.config.comments.tutorials.keystroke_position=Basılan tuşların hangi köşede gösterileceği
+
+mclib.config.background.title=Arka plan
+mclib.config.background.tooltip=Arka plan rengi ve görseli
+
+mclib.config.background.image=Görsel
+mclib.config.comments.background.image=Bütün menülerde kullanılacak arka plan görseli
+mclib.config.background.color=Renk
+mclib.config.comments.background.color=Bütün menülerde kullanılacak arka plan rengi. Görsel seçiliyse görseli bu renge boyar
+
+mclib.config.scrollbars.title=Kaydırma çubukları
+mclib.config.scrollbars.tooltip=Kaydırma çubuklarının görünümü
+
+mclib.config.scrollbars.flat=Düz kaydırma çubukları
+mclib.config.comments.scrollbars.flat=Tek renk, düz kaydırma çubuklarını geri getirir (Athena teması kapalıyken)
+mclib.config.scrollbars.shadow=Gölge rengi
+mclib.config.comments.scrollbars.shadow=Kaydırma çubuklarının gölge rengi (Athena teması kapalıyken)
+mclib.config.scrollbars.width=Kalınlık
+mclib.config.comments.scrollbars.width=Kaydırma çubuklarının kalınlığı
+
+mclib.config.multiskin.title=Çoklu doku
+mclib.config.multiskin.tooltip=Çoklu doku özelliğiyle ilgili ayarlar
+
+mclib.config.multiskin.multithreaded=Arka planda işle
+mclib.config.comments.multiskin.multithreaded=Çoklu dokuları arka planda hazırlar. Takılmayı önler, doku biraz daha geç görünür
+mclib.config.multiskin.clear=Kaynak paketi yenilenince temizle
+mclib.config.comments.multiskin.clear=Kaynak paketleri yeniden yüklenirken bütün çoklu dokuları siler
+
+mclib.config.vanilla.title=Oyun ayarları
+mclib.config.vanilla.tooltip=Minecraft'ın kendi kodunda yapılan değişiklikler
+
+mclib.config.vanilla.max_packet_size=En büyük paket boyutu
+mclib.config.comments.vanilla.max_packet_size=Mod paketlerinin en büyük boyutu (bayt). Uyarı: herkese açık sunucularda değiştirme, saldırıyı kolaylaştırır. Bu ayar tek oyunculu içindir!
+
+# OP access
+op_access.config.title=OP yetkisi
+
+op_access.config.mclib.title=McLib
+op_access.config.mclib.tooltip=McLib'in OP yetkisi ayarları
+
+op_access.config.mclib.drop_items=Eşya atma
+op_access.config.comments.mclib.drop_items=OP olmayan oyuncular eşya yuvasındaki "yere at" seçeneğini kullanabilsin mi?
+
+# Keybinds config
+keybinds.config.title=Tuşlar
+
+keybinds.config.unknown_mod=Bilinmeyen mod
+keybinds.config.no_category=Kategorisiz
+
+# Interpolations
+mclib.interpolations.linear=Doğrusal
+mclib.interpolations.quad_in=Karesel giriş
+mclib.interpolations.quad_out=Karesel çıkış
+mclib.interpolations.quad_inout=Karesel giriş/çıkış
+mclib.interpolations.cubic_in=Kübik giriş
+mclib.interpolations.cubic_out=Kübik çıkış
+mclib.interpolations.cubic_inout=Kübik giriş/çıkış
+mclib.interpolations.exp_in=Üstel giriş
+mclib.interpolations.exp_out=Üstel çıkış
+mclib.interpolations.exp_inout=Üstel giriş/çıkış
+
+mclib.interpolations.back_in=Geri çekilme giriş
+mclib.interpolations.back_out=Geri çekilme çıkış
+mclib.interpolations.back_inout=Geri çekilme giriş/çıkış
+mclib.interpolations.elastic_in=Esnek giriş
+mclib.interpolations.elastic_out=Esnek çıkış
+mclib.interpolations.elastic_inout=Esnek giriş/çıkış
+mclib.interpolations.bounce_in=Sekme giriş
+mclib.interpolations.bounce_out=Sekme çıkış
+mclib.interpolations.bounce_inout=Sekme giriş/çıkış
+
+mclib.interpolations.sine_in=Sinüs giriş
+mclib.interpolations.sine_out=Sinüs çıkış
+mclib.interpolations.sine_inout=Sinüs giriş/çıkış
+mclib.interpolations.quart_in=Dördüncü derece giriş
+mclib.interpolations.quart_out=Dördüncü derece çıkış
+mclib.interpolations.quart_inout=Dördüncü derece giriş/çıkış
+mclib.interpolations.quint_in=Beşinci derece giriş
+mclib.interpolations.quint_out=Beşinci derece çıkış
+mclib.interpolations.quint_inout=Beşinci derece giriş/çıkış
+mclib.interpolations.circle_in=Dairesel giriş
+mclib.interpolations.circle_out=Dairesel çıkış
+mclib.interpolations.circle_inout=Dairesel giriş/çıkış
+
+mclib.interpolations.const=Sabit
+mclib.interpolations.quad=Karesel
+mclib.interpolations.cubic=Kübik
+mclib.interpolations.hermite=Hermite
+mclib.interpolations.exp=Üstel
+mclib.interpolations.bezier=Bezier
+mclib.interpolations.back=Geri çekilme
+mclib.interpolations.elastic=Esnek
+mclib.interpolations.bounce=Sekme
+mclib.interpolations.sine=Sinüs
+mclib.interpolations.quart=Dördüncü derece
+mclib.interpolations.quint=Beşinci derece
+mclib.interpolations.circle=Dairesel
+
+mclib.interpolations.tooltips.linear=A'dan B'ye sabit hızla gider. Kesintisiz dönüşlerde ve yavaş hareketlerde işe yarar.
+mclib.interpolations.tooltips.quad_inout=Poz animasyonlarında, üstel ve kübik geçişten daha da ağır bir hareket verir.
+mclib.interpolations.tooltips.cubic_inout=Poz animasyonlarında, üstel geçişten daha ağır bir hareket verir.
+mclib.interpolations.tooltips.exp_in=Üstel çıkışla birlikte kamerada iki çekim arasında ani, sıçramalı geçiş sağlar.
+mclib.interpolations.tooltips.exp_out=Hızlı hareketler için uygundur.
+mclib.interpolations.tooltips.exp_inout=En çok poz animasyonunda ve kamera vurgusunda işe yarar.
+mclib.interpolations.tooltips.back_inout=Sallanma ve doğal poz hareketleri için kullanılabilir.
+mclib.interpolations.tooltips.elastic_out=Çizgi film gibi zıplayan hareketler için uygundur.
+mclib.interpolations.tooltips.bounce_out=Yere düşüp birkaç kez seken bir şey canlandırmak için uygundur.
+mclib.interpolations.tooltips.const=Geçiş yapmaz, ilk değeri sona kadar korur. Birden çok kareyle keskin adımlar oluşturmaya yarar.
+mclib.interpolations.tooltips.hermite=Animasyonu birden çok kare boyunca yumuşatır. Kareler arası mesafe eşit olmalı, yoksa yumuşaklık bozulur.
+mclib.interpolations.tooltips.bezier=Eğriyi kontrol noktalarıyla ayarlamanı sağlar, diğer geçişlerin çoğunu taklit edebilir. Kareler arasında daha yumuşak geçiş için uygundur.
+
+mclib.easing.in=Yavaş başla
+mclib.easing.out=Yavaş bitir
+mclib.easing.inout=Yavaş başla ve bitir
+
+# Commands
+mclib.commands.wrapper=%s
+mclib.commands.mclib.help=Sunucu tarafındaki ayarları düzenleyen McLib komutu.
+mclib.commands.mclib.config.help=McHorse modlarının ayarlarını yöneten alt komut.
+mclib.commands.mclib.config.print=§fVerilen ayarın (§7<mod.kategori.ayar>§f) şu anki değerini yazar.
+mclib.commands.mclib.config.set=§fVerilen ayarı (§7<mod.kategori.ayar>§f) §7<değer...>§f yapar.
+mclib.commands.cheats=Tek oyunculu dünyada hile komutlarını açıp kapatır.\n\nHileleri açık bir yaratıcı dünyada kapatmak (örneğin macera haritası yayınlarken) ya da indirilen bir dünyada açmak için kullanılabilir.
+
+mclib.error.config.invalid_id=§fVerilen ayar kimliği %s§f geçersiz!
+mclib.error.config.invalid_format=§fVerilen değer %s§f, %s§f ayarı için okunamadı!
+mclib.info.config.set=§f%s§f ayarının yeni değeri: %s§f
+mclib.info.config.print=§f%s§f ayarının değeri: %s§f
+mclib.info.config.client_side=§f%s§f ayarı yalnızca istemci tarafında geçerli...
+
+# Keystroke modes
+mclib.keystrokes_position.auto=Otomatik
+mclib.keystrokes_position.bottom_left=Sol alt
+mclib.keystrokes_position.bottom_right=Sağ alt
+mclib.keystrokes_position.top_right=Sağ üst
+mclib.keystrokes_position.top_left=Sol üst
+
+# Tooltip styles
+mclib.tooltip_style.light=Açık
+mclib.tooltip_style.dark=Koyu

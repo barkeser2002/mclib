@@ -253,7 +253,7 @@ public class GuiTexturePicker extends GuiElement
         {
             this.multiList.getList().remove(index);
             this.multiList.update();
-            this.multiList.setIndex(index - 1);
+            this.multiList.setIndex(Math.max(index - 1, 0));
 
             if (this.multiList.getIndex() >= 0)
             {

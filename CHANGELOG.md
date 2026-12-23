@@ -1,3 +1,35 @@
+## Version 2.4.4
+
+Bu sürümden itibaren modun bakımı bu depoda yapılıyor.
+
+**Görünüm**
+
+* Mappet ve Athena UI ile ortak koyu "Athena teması" eklendi. McLib, Metamorph ve Blockbuster menülerinin tamamında geçerli, `Görünüm > Athena teması` ile kapatılabilir
+* Ana renk, değiştirilmediği sürece launcher'da seçilen temanın rengini kullanıyor (`Görünüm > Launcher temasına uy`)
+* Yazı alanlarında ipucu metni, odaktaki alanda vurgulu kenarlık, listelerde fare altındaki satırın vurgulanması, sığmayan yazılarda "..." eklendi
+* Türkçe dil dosyası eklendi
+
+**Hız**
+
+* Eşya ve morph NBT'si okunurken her seferinde yapılan yavaş alan araması önbelleğe alındı (sunucu TPS'i)
+* Çoklu dokularda gereksiz piksel işleme kaldırıldı, dokular daha sık ve kayıpsız hazırlanıyor
+
+**Düzeltmeler**
+
+* Panelde bir sekmenin yetkisi yoksa bütün sekmelerin kısayol tuşlarının kapanması
+* Arama yaparken listeye öğe eklenince ya da silinince yanlış öğenin seçilmesi
+* Bütün seçenekleri kapalı döngü düğmesinin ve boş düğmenin oyunu çökertmesi
+* Ekran kapanırken kısayola basınca, sunucudan düşünce ve yanıt beklerken istek zaman aşımına uğrayınca oluşan çökmeler
+* Kaydırılabilir alana bağlanmamış öğelerin yerleşiminde çökme
+* Çoklu doku hazırlanırken dokunun kaybolması ve arka plan iş parçacığının hatayla durması
+* Paket okurken bellek sızıntısı
+
+**Güvenlik**
+
+* Ağdan gelen yanıtlarda yalnızca beklenen veri türleri okunuyor
+* Sahte boyutlu paketler ve NBT'ler sunucunun belleğini dolduramıyor
+* Onay penceresinin yanıtı yalnızca pencerenin gönderildiği oyuncudan kabul ediliyor
+
 ## Version 2.4.3
 
 This update was made by Chryfi, exceptions are mentioned at the respective items.

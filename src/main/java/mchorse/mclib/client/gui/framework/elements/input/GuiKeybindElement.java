@@ -1,5 +1,6 @@
 package mchorse.mclib.client.gui.framework.elements.input;
 
+import mchorse.mclib.client.gui.utils.GuiTheme;
 import mchorse.mclib.McLib;
 import mchorse.mclib.client.gui.framework.elements.GuiElement;
 import mchorse.mclib.client.gui.framework.elements.utils.GuiContext;
@@ -163,7 +164,14 @@ public class GuiKeybindElement extends GuiElement
         }
         else
         {
-            this.area.draw(0xff000000);
+            if (GuiTheme.isEnabled())
+            {
+                GuiTheme.input(this.area, this.area.isInside(context), false);
+            }
+            else
+            {
+                this.area.draw(0xff000000);
+            }
 
             this.drawCenteredString(this.font, Keys.getComboKeyName(this.keybind), this.area.mx(), this.area.my() - this.font.FONT_HEIGHT / 2, 0xffffff);
         }

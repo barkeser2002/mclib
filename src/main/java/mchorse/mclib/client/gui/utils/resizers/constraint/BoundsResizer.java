@@ -42,6 +42,14 @@ public class BoundsResizer extends DecoratedResizer
     {
         this.viewport.applyFromElement(this.target);
 
+        /* The target isn't attached to the screen yet, there is nothing to stay within */
+        if (!this.viewport.hasViewport())
+        {
+            this.viewport.reset();
+
+            return;
+        }
+
         Area viewport = this.viewport.getViewport();
 
         area.x = MathUtils.clamp(area.x, this.viewport.globalX(viewport.x) + this.padding, this.viewport.globalX(viewport.ex()) - area.w - this.padding);

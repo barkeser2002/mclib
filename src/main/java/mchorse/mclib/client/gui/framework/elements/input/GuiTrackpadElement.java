@@ -1,5 +1,6 @@
 package mchorse.mclib.client.gui.framework.elements.input;
 
+import mchorse.mclib.client.gui.utils.GuiTheme;
 import mchorse.mclib.McLib;
 import mchorse.mclib.client.gui.framework.elements.utils.GuiContext;
 import mchorse.mclib.client.gui.framework.elements.utils.GuiDraw;
@@ -493,9 +494,17 @@ public class GuiTrackpadElement extends GuiBaseTextElement
         int y = this.area.y;
         int w = this.area.w;
         int h = this.area.h;
-        int padding = McLib.enableBorders.get() ? 1 : 0;
+        boolean themed = GuiTheme.isEnabled();
+        int padding = themed || McLib.enableBorders.get() ? 1 : 0;
 
-        this.area.draw(0xff000000);
+        if (themed)
+        {
+            GuiTheme.input(this.area, this.area.isInside(context), this.isFocused());
+        }
+        else
+        {
+            this.area.draw(0xff000000);
+        }
 
         boolean dragging = this.isDraggingTime();
         boolean plus = !dragging && this.plusOne.isInside(context);

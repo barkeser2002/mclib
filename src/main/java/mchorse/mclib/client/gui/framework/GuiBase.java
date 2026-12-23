@@ -1,6 +1,6 @@
 package mchorse.mclib.client.gui.framework;
 
-import jline.internal.Nullable;
+import javax.annotation.Nullable;
 import mchorse.mclib.client.gui.framework.elements.IViewport;
 import mchorse.mclib.client.gui.framework.elements.utils.GuiContext;
 import mchorse.mclib.client.gui.framework.elements.GuiElement;
@@ -67,6 +67,17 @@ public class GuiBase extends GuiScreen
         }
 
         return null;
+    }
+
+    /**
+     * Whether widgets on this screen should use {@link mchorse.mclib.client.gui.utils.GuiTheme}
+     *
+     * Screens which are designed by users (for example Mappet's script UIs) keep the look
+     * they were designed with.
+     */
+    public boolean isThemed()
+    {
+        return !this.getClass().getName().equals("mchorse.mappet.client.gui.GuiUserInterface");
     }
 
     @Override

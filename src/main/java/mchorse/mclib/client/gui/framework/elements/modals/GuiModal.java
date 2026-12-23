@@ -1,5 +1,6 @@
 package mchorse.mclib.client.gui.framework.elements.modals;
 
+import mchorse.mclib.client.gui.utils.GuiTheme;
 import mchorse.mclib.client.gui.framework.elements.GuiDelegateElement;
 import mchorse.mclib.client.gui.framework.elements.GuiElement;
 import mchorse.mclib.client.gui.framework.elements.IGuiElement;
@@ -94,7 +95,15 @@ public abstract class GuiModal extends GuiElement
     @Override
     public void draw(GuiContext context)
     {
-        Gui.drawRect(this.area.x, this.area.y, this.area.ex(), this.area.ey(), 0xcc000000);
+        if (GuiTheme.isEnabled())
+        {
+            GuiTheme.box(this.area, GuiTheme.POPUP, GuiTheme.BORDER_HOVER);
+        }
+        else
+        {
+            Gui.drawRect(this.area.x, this.area.y, this.area.ex(), this.area.ey(), 0xcc000000);
+        }
+
         GlStateManager.enableAlpha();
 
         this.y = 0;

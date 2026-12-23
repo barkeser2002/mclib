@@ -1,5 +1,6 @@
 package mchorse.mclib.client.gui.framework.elements.buttons;
 
+import mchorse.mclib.client.gui.utils.GuiTheme;
 import mchorse.mclib.client.gui.framework.elements.utils.GuiContext;
 import mchorse.mclib.client.gui.framework.elements.utils.GuiDraw;
 import mchorse.mclib.client.gui.utils.Icon;
@@ -83,6 +84,13 @@ public class GuiIconElement extends GuiClickElement<GuiIconElement>
 
         if (this.isEnabled())
         {
+            if (this.hover && this.hoverColor == 0xffaaaaaa && GuiTheme.isEnabled())
+            {
+                /* Highlight instead of making the icon darker */
+                this.area.draw(0x22ffffff);
+                color = 0xffffffff;
+            }
+
             ColorUtils.bindColor(color);
             icon.render(this.area.mx(), this.area.my(), 0.5F, 0.5F);
         }

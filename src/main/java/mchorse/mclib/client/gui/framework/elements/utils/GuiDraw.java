@@ -1,5 +1,6 @@
 package mchorse.mclib.client.gui.framework.elements.utils;
 
+import mchorse.mclib.client.gui.utils.GuiTheme;
 import mchorse.mclib.McLib;
 import mchorse.mclib.client.gui.framework.elements.GuiElement;
 import mchorse.mclib.client.gui.utils.Area;
@@ -540,6 +541,11 @@ public class GuiDraw
     {
         ResourceLocation background = McLib.backgroundImage.get();
         int color = McLib.backgroundColor.get();
+
+        if (background == null && color == McLib.DEFAULT_BACKGROUND && GuiTheme.isEnabled())
+        {
+            color = GuiTheme.BACKGROUND;
+        }
 
         GlStateManager.enableAlpha();
         GlStateManager.enableBlend();

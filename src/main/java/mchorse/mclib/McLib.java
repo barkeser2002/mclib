@@ -1,5 +1,6 @@
 package mchorse.mclib;
 
+import mchorse.mclib.config.values.ValueAccentColor;
 import mchorse.mclib.client.gui.utils.ValueColors;
 import mchorse.mclib.client.gui.utils.keys.IKey;
 import mchorse.mclib.commands.CommandMcLib;
@@ -42,7 +43,7 @@ import java.util.Map;
  * All it does is provides common code for McHorse's mods.
  */
 @Mod.EventBusSubscriber
-@Mod(modid = McLib.MOD_ID, name = "McLib", version = McLib.VERSION, updateJSON = "https://raw.githubusercontent.com/mchorse/mclib/1.12/version.json")
+@Mod(modid = McLib.MOD_ID, name = "McLib", version = McLib.VERSION, updateJSON = "https://raw.githubusercontent.com/barkeser2002/mclib/1.12/version.json")
 public class McLib
 {
     public static final String MOD_ID = "mclib";
@@ -69,6 +70,13 @@ public class McLib
     /* Configuration */
     public static ValueBoolean opDropItems;
 
+    /**
+     * Default color behind the screens
+     */
+    public static final int DEFAULT_BACKGROUND = 0xcc000000;
+
+    public static ValueBoolean enableTheme;
+    public static ValueBoolean followLauncher;
     public static ValueBoolean debugPanel;
     public static ValueColors favoriteColors;
     public static ValueInt primaryColor;
@@ -110,7 +118,10 @@ public class McLib
         /* Appearance category */
         debugPanel = builder.category("appearance").getBoolean("debug_panel", false);
         debugPanel.invisible();
-        primaryColor = builder.getInt("primary_color", 0x0088ff).color();
+        enableTheme = builder.getBoolean("athena_theme", true);
+        followLauncher = builder.getBoolean("follow_launcher", true);
+        primaryColor = new ValueAccentColor("primary_color", 0x008cff);
+        builder.register(primaryColor);
         enableBorders = builder.getBoolean("enable_borders", false);
         enableCheckboxRendering = builder.getBoolean("enable_checkbox_rendering", false);
         enableTrackpadIncrements = builder.getBoolean("enable_trackpad_increments", true);
@@ -145,7 +156,7 @@ public class McLib
 
         /* Background category */
         backgroundImage = builder.category("background").getRL("image",  null);
-        backgroundColor = builder.getInt("color",  0xcc000000).colorAlpha();
+        backgroundColor = builder.getInt("color", DEFAULT_BACKGROUND).colorAlpha();
 
         builder.getCategory().markClientSide();
 

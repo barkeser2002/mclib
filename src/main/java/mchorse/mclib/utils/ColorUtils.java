@@ -46,6 +46,14 @@ public class ColorUtils
         }
     }
 
+    /**
+     * Perceived brightness of given color, from 0 to 1
+     */
+    public static float getLuminance(int color)
+    {
+        return ((color >> 16 & 255) * 0.299F + (color >> 8 & 255) * 0.587F + (color & 255) * 0.114F) / 255F;
+    }
+
     public static void bindColor(int color)
     {
         COLOR.set(color, true);

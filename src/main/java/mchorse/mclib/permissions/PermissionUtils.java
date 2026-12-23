@@ -18,7 +18,12 @@ public class PermissionUtils
      */
     public static void hasPermission(EntityPlayer player, PermissionCategory permission, Consumer<Boolean> callback)
     {
-        if (!Minecraft.getMinecraft().world.isRemote)
+        /* There is no one to ask after the player left the server */
+        if (Minecraft.getMinecraft().world == null || player == null)
+        {
+            callback.accept(false);
+        }
+        else if (!Minecraft.getMinecraft().world.isRemote)
         {
             callback.accept(permission.playerHasPermission(player));
         }

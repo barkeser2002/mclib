@@ -1,87 +1,104 @@
-buildscript 
-{
-    repositories 
-    {
-        jcenter()
-        maven {
-            name = "forge"
-            url = "http://files.minecraftforge.net/maven"
-        }
+import org.apache.tools.ant.filters.ReplaceTokens
+
+buildscript {
+    repositories {
+        maven { url = 'https://maven.minecraftforge.net/' }
+        mavenCentral()
+        gradlePluginPortal()
     }
-    
-    dependencies 
-    {
-        classpath 'net.minecraftforge.gradle:ForgeGradle:2.3-SNAPSHOT'
+    dependencies {
+        classpath 'net.minecraftforge.gradle:ForgeGradle:5.1.77'
     }
 }
 
-apply plugin: 'net.minecraftforge.gradle.forge'
+apply plugin: 'net.minecraftforge.gradle'
 
-if (project.hasProperty("dev")) 
-{
-    version += "-dev" + dev
-}
+/* The version compiled into the mod; the jar name also gets the Minecraft version. */
+def modVersion = version
 
 group = "mchorse.mclib"
 archivesBaseName = "mclib"
+version = "${modVersion}-${mc_version}"
 sourceCompatibility = targetCompatibility = "1.8"
 
-compileJava 
-{
-    sourceCompatibility = targetCompatibility = "1.8"
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = "UTF-8"
+
+    /* A newer JDK would otherwise compile in methods which don't exist in Java 8 */
+    if (JavaVersion.current().isJava9Compatible()) {
+        options.release = 8
+    }
 }
 
-/* Minecraft configuration */
+minecraft {
+    mappings channel: "snapshot", version: "${mappings_version}"
 
-minecraft 
-{
-    version = "${mc_version}-${forge_version}"
-    runDir = "run"
-    mappings = snapshot
-    
-    clientJvmArgs = ["-Xmx1G", "-Dfml.coreMods.load=" + coremodPath]
-    serverJvmArgs = ["-Xmx1G"]
-    
-    replace "%VERSION%", project.version
+    runs {
+        client {
+            workingDirectory project.file("run")
+            property "fml.coreMods.load", coremodPath
+            jvmArg "-Xmx2G"
+        }
+
+        server {
+            workingDirectory project.file("run")
+            property "fml.coreMods.load", coremodPath
+            jvmArg "-Xmx2G"
+        }
+    }
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${mc_version}-${forge_version}"
+
+    testImplementation "junit:junit:4.13.2"
+}
+
+/* Replaces the %TOKENS% in the sources before they are compiled */
+task processSource(type: Sync) {
+    def replacements = ["VERSION": modVersion]
+
+    inputs.properties(replacements)
+    from sourceSets.main.java
+    into "${buildDir}/processedSource"
+    filteringCharset = "UTF-8"
+    filter(ReplaceTokens, tokens: replacements, beginToken: "%", endToken: "%")
+}
+
+compileJava {
+    source = processSource.outputs
+}
+
+processResources {
+    inputs.property "version", project.version
+    inputs.property "mcversion", mc_version
+
+    filesMatching("mcmod.info") {
+        expand "version": project.version, "mcversion": mc_version
+    }
 }
 
 jar {
-   manifest {
-       attributes 'FMLCorePlugin': coremodPath, 'FMLCorePluginContainsFMLMod': 'true'
-   }
-}
-
-processResources
-{
-    inputs.property "version", project.version
-    inputs.property "mcversion", project.minecraft.version
-
-	project.version += "-" + project.minecraft.version
-
-    from(sourceSets.main.resources.srcDirs) {
-        include 'mcmod.info'
-                
-        expand 'version':project.version, 'mcversion':project.minecraft.version
-    }
-        
-    from(sourceSets.main.resources.srcDirs) {
-        exclude 'mcmod.info'
+    manifest {
+        attributes "FMLCorePlugin": coremodPath, "FMLCorePluginContainsFMLMod": "true"
     }
 }
 
-/* Dev build */
+jar.finalizedBy("reobfJar")
+
+/* Jar with readable names, other mods compile against this one */
 task deobfJar(type: Jar) {
     from sourceSets.main.output
-    classifier = 'dev'
-    
+    archiveClassifier = "dev"
+
     manifest {
-        attributes 'FMLCorePlugin': coremodPath, 'FMLCorePluginContainsFMLMod': 'true'
+        attributes "FMLCorePlugin": coremodPath, "FMLCorePluginContainsFMLMod": "true"
     }
 }
 
 task sourcesJar(type: Jar) {
     from sourceSets.main.allJava
-    classifier = 'sources'
+    archiveClassifier = "sources"
 }
 
 artifacts {

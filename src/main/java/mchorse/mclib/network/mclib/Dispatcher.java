@@ -48,6 +48,17 @@ public class Dispatcher
 
             register(PacketRequestPermission.class, ServerHandlerPermissionRequest.class, Side.SERVER);
         }
+
+        @Override
+        public void sendTo(IMessage message, EntityPlayerMP player)
+        {
+            if (message instanceof PacketConfirm)
+            {
+                ServerHandlerConfirm.setReceiver(((PacketConfirm) message).consumerID, player);
+            }
+
+            super.sendTo(message, player);
+        }
     };
 
     /**

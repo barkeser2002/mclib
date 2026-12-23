@@ -59,6 +59,11 @@ public class GuiViewportStack implements IViewportStack
         this.viewportStack.clear();
     }
 
+    public boolean hasViewport()
+    {
+        return !this.viewportStack.isEmpty();
+    }
+
     @Override
     public Area getViewport()
     {

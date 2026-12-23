@@ -98,7 +98,8 @@ public class TextureProcessor
                 }
                 else
                 {
-                    if (filter.color != 0xffffff || filter.pixelate > 1)
+                    /* 0xffffffff is opaque white, i.e. multiplying by it changes nothing */
+                    if (filter.color != 0xffffffff || filter.pixelate > 1)
                     {
                         processImage(child, filter);
                     }
