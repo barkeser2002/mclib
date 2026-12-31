@@ -3,6 +3,8 @@ package mchorse.mclib.network.mclib.server;
 import mchorse.mclib.network.ServerMessageHandler;
 import mchorse.mclib.network.mclib.client.ClientHandlerAnswer;
 import mchorse.mclib.network.mclib.common.PacketRequestPermission;
+import mchorse.mclib.permissions.McLibPermissions;
+import mchorse.mclib.permissions.MenuAccess;
 import mchorse.mclib.permissions.PermissionCategory;
 import net.minecraft.entity.player.EntityPlayerMP;
 
@@ -13,7 +15,7 @@ public class ServerHandlerPermissionRequest extends ServerMessageHandler<PacketR
     {
         PermissionCategory perm = message.getPermissionRequest();
 
-        boolean hasPermission = perm != null && perm.playerHasPermission(player);
+        boolean hasPermission = perm != null && (perm == McLibPermissions.accessGui ? MenuAccess.canOpen(player) : perm.playerHasPermission(player));
 
         ClientHandlerAnswer.sendAnswerTo(player, message.getAnswer(hasPermission));
     }

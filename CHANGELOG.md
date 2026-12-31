@@ -1,3 +1,8 @@
+## Version 2.4.5
+
+* Bir sunucu McLib menüsünü ve mod ayarlarını yalnızca seçtiği oyunculara açabilir. Mappet kuruluysa bunlar kuruculardır; `/mclib` komutu da aynı kurala uyar
+* Sunucu ayarını kimin, hangi değerden hangi değere değiştirdiği sunucu günlüğüne yazılır
+
 ## Version 2.4.4
 
 Bu sürümden itibaren modun bakımı bu depoda yapılıyor.

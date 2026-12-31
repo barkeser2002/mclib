@@ -26,6 +26,7 @@ mclib.gui.config.title=Ayarlar
 mclib.gui.config.tooltip=Mod ayarları
 mclib.gui.config.reload_tooltip=Ayarları dosyadan yeniden yükle...
 mclib.gui.config.request_tooltip=Sunucu ve istemci ayarları arasında geçiş yap...
+mclib.gui.config.restricted=McLib menüsünü bu sunucuda yalnızca kurucular açabilir.
 mclib.gui.keys.list=Tuş listesi
 
 mclib.gui.transforms.x=X

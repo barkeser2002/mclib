@@ -7,16 +7,22 @@ import mchorse.mclib.network.ServerMessageHandler;
 import mchorse.mclib.network.mclib.Dispatcher;
 import mchorse.mclib.network.mclib.common.PacketConfig;
 import mchorse.mclib.network.mclib.common.PacketRequestConfigs;
-import mchorse.mclib.utils.OpHelper;
+import mchorse.mclib.permissions.MenuAccess;
 import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.util.text.TextComponentTranslation;
 
 public class ServerHandlerRequestConfigs extends ServerMessageHandler<PacketRequestConfigs>
 {
     @Override
     public void run(EntityPlayerMP player, PacketRequestConfigs message)
     {
-        if (!OpHelper.isPlayerOp(player))
+        if (!MenuAccess.canEdit(player))
         {
+            if (MenuAccess.isGuarded())
+            {
+                player.sendMessage(new TextComponentTranslation("mclib.gui.config.restricted"));
+            }
+
             return;
         }
 

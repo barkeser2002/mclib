@@ -63,6 +63,12 @@ public class McLib
     public static L10n l10n = new L10n(MOD_ID);
 
     /**
+     * Client: McLib's version on the server the player joined, null when it isn't there.
+     * Forge gives the server's mod list only to the network check
+     */
+    public static volatile String serverVersion;
+
+    /**
      * A factory containing all permissions that have been registered through the {@link RegisterPermissionsEvent}.
      */
     public static final PermissionFactory permissionFactory = new PermissionFactory();
@@ -208,6 +214,11 @@ public class McLib
     @NetworkCheckHandler
     public boolean checkModDependencies(Map<String, String> map, Side side)
     {
+        if (side == Side.SERVER)
+        {
+            serverVersion = map.get(MOD_ID);
+        }
+
         return true;
     }
 
