@@ -26,6 +26,7 @@ mclib.gui.config.title=Configuration
 mclib.gui.config.tooltip=Mods configuration
 mclib.gui.config.reload_tooltip=Reload configuration from file...
 mclib.gui.config.request_tooltip=Switch between server and client side configuration...
+mclib.gui.config.restricted=McLib's menu is only open to the founders of this server.
 mclib.gui.keys.list=Keybinds list
 
 mclib.gui.transforms.x=X

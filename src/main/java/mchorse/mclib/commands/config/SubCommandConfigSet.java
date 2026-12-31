@@ -44,8 +44,12 @@ public class SubCommandConfigSet extends SubCommandConfigBase
         {
             String command = String.join(" ", SubCommandBase.dropFirstArguments(args, 1));
 
+            String before = value.toString();
+
             if (((IServerValue) value).parseFromCommand(command))
             {
+                McLib.LOGGER.info(sender.getName() + " changed " + args[0] + ": " + before + " -> " + value);
+
                 if (value.isSyncable())
                 {
                     String mod = args[0].substring(0, args[0].indexOf("."));
